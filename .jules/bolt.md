@@ -1,0 +1,3 @@
+## 2025-07-04 - [SessionStart hook performance optimization]
+**Learning:** In Bash hook scripts, forking an external `cat` process just to read a small file into a variable adds unnecessary overhead. Using the Bash builtin `$(< file)` redirection is a safe and efficient alternative. Attempting to replace Bash parameter substitution for JSON escaping with a `sed` pipeline was a rejected optimization as it introduced correctness issues (missing character escapes) and potentially higher overhead due to process forking.
+**Action:** Use `$(< file)` for file reading in shell hooks. Stick to Bash parameter substitution for JSON escaping unless a more robust (e.g., `jq`) and faster alternative is confirmed safe for all target platforms.
