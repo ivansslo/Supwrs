@@ -1,0 +1,3 @@
+## 2025-05-15 - [Optimization of Bash Hooks]
+**Learning:** Using Bash builtins like `$(< file)` is significantly faster (~40x in benchmarks) than `$(cat file)` because it avoids process forking. Similarly, redundant pipes like `| cat` after `printf` add unnecessary overhead by forking and creating pipes. ShellCheck (SC2188) requires clean redirection usage; the pattern `if ! v=$(< file 2>/dev/null); then ...; fi` is the preferred way to handle missing files with the builtin while remaining lint-clean.
+**Action:** Use `$(< file)` for reading file contents into variables and avoid unnecessary pipes in all shell scripts. Handle errors with explicit `if` checks to satisfy ShellCheck.
